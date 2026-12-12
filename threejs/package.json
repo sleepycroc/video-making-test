@@ -1,0 +1,15 @@
+{
+  "name": "threejs-steam-train",
+  "private": true,
+  "type": "module",
+  "description": "Three.js real-time 3D render of the shared steam-train scene (see ../shared/SCENE.md)",
+  "scripts": {
+    "preview": "node render.mjs --preview",
+    "render": "node render.mjs",
+    "stills": "node render.mjs --stills"
+  },
+  "dependencies": {
+    "playwright": "1.63.0",
+    "three": "0.187.0"
+  }
+}

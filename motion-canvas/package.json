@@ -1,0 +1,27 @@
+{
+  "name": "forest-train-motion-canvas",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Steam train on a forest path: the Motion Canvas (flat vector cartoon) version of the shared 10 s scene",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "vite",
+    "preview": "node scripts/render.mts preview",
+    "render": "node scripts/render.mts final",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p scripts/tsconfig.json"
+  },
+  "dependencies": {
+    "@motion-canvas/2d": "^3.17.2",
+    "@motion-canvas/core": "^3.17.2"
+  },
+  "devDependencies": {
+    "@motion-canvas/ui": "^3.17.2",
+    "@motion-canvas/vite-plugin": "^3.17.2",
+    "@types/node": "^26.6.12",
+    "playwright": "1.63.0",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21"
+  }
+}

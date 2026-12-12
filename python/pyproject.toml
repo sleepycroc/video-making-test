@@ -1,0 +1,46 @@
+[tool.basedpyright]
+typeCheckingMode = "all"
+include = ["render.py", "painterly"]
+exclude = ["**/__pycache__", ".venv", "out"]
+venvPath = "."
+venv = ".venv"
+reportUnusedCallResult = "warning"
+# NumPy's stubs type indexing, tolist() and scalar arithmetic as Any, so these four fire on almost
+# every array expression. They stay visible as warnings instead of failing the check.
+reportAny = "warning"
+reportUnknownMemberType = "warning"
+reportUnknownVariableType = "warning"
+reportUnknownArgumentType = "warning"
+# `case unreachable: assert_never(unreachable)` is the exhaustive-match ending this code uses; the
+# checker reports that arm as a pattern that can never match.
+reportUnnecessaryComparison = "warning"
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+src = ["."]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = [
+    "COM812",
+    "ISC001",
+    "D203",
+    "D213",
+    "CPY001",
+    "FBT001",
+    "FBT002",
+    "D1",
+]
+
+[tool.ruff.lint.per-file-ignores]
+# T201: the command-line tool prints its progress. S603: the ffmpeg command is assembled from fixed
+# arguments and a path resolved with shutil.which, and never goes through a shell.
+"render.py" = ["T201", "INP001", "S603"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"

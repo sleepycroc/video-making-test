@@ -1,0 +1,10 @@
+# renders and caches
+**/out/
+compare/out/
+videos/
+node_modules/
+.venv/
+__pycache__/
+*.blend1
+.DS_Store
+dist/

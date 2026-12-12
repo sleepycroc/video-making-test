@@ -1,0 +1,2819 @@
+{
+ "version": 1,
+ "output": {
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "duration_s": 10,
+  "frames": 240,
+  "preview": {
+   "width": 480,
+   "height": 270
+  }
+ },
+ "units": "meters; Y up; right-handed (Three.js convention). Blender: x_b=x, y_b=-z, z_b=y",
+ "camera": {
+  "vertical_fov_deg": 38,
+  "near": 0.1,
+  "far": 400,
+  "per_frame_table": "shared/timeline.json",
+  "note": "look-at cam_pos -> cam_target, up=+Y, no roll",
+  "keyframes": [
+   {
+    "t": 0,
+    "cam_pos": [
+     -15,
+     1.5,
+     10
+    ],
+    "cam_target": [
+     -13,
+     1.4,
+     0
+    ]
+   },
+   {
+    "t": 2,
+    "cam_pos": [
+     -14,
+     1.5,
+     10
+    ],
+    "cam_target": [
+     -12,
+     1.4,
+     0
+    ]
+   },
+   {
+    "t": 5,
+    "cam_pos": [
+     -8,
+     1.5,
+     10
+    ],
+    "cam_target": [
+     -4,
+     1.4,
+     0
+    ]
+   },
+   {
+    "t": 8,
+    "cam_pos": [
+     -2,
+     1.5,
+     10
+    ],
+    "cam_target": [
+     2.5,
+     1.4,
+     0
+    ]
+   },
+   {
+    "t": 10,
+    "cam_pos": [
+     0,
+     1.5,
+     10
+    ],
+    "cam_target": [
+     4,
+     1.4,
+     0
+    ]
+   }
+  ],
+  "interpolation": "cubic Hermite with Catmull-Rom tangents (already baked per frame in shared/timeline.json; use the table, do not re-derive)"
+ },
+ "sun": {
+  "direction_to_sun": [
+   -0.5,
+   0.42,
+   -0.76
+  ],
+  "color": "#ffd9a0",
+  "note": "low golden morning sun BEHIND the forest, back-lighting smoke and casting light shafts toward the camera"
+ },
+ "sky": {
+  "top": "#9fb9c8",
+  "horizon": "#f3dcab",
+  "sun_glow": "#fff3d1"
+ },
+ "fog": {
+  "color": "#d8c6a0",
+  "density_per_m": 0.035,
+  "height_falloff_m": 6,
+  "note": "warm mist, thicker near the ground and in the distance"
+ },
+ "ground": {
+  "forest_floor": "#3d4a2c",
+  "moss": "#56663a"
+ },
+ "path": {
+  "axis": "x",
+  "center_z": 0,
+  "width_m": 3,
+  "color": "#9b7b55",
+  "from_x": -60,
+  "to_x": 60
+ },
+ "rails": {
+  "gauge_m": 0.9,
+  "rail_z": [
+   -0.45,
+   0.45
+  ],
+  "rail_height_m": 0.12,
+  "color": "#5b5f63",
+  "sleeper_spacing_m": 0.6,
+  "sleeper_size_m": [
+   0.2,
+   0.08,
+   1.4
+  ],
+  "sleeper_color": "#4a3a2c"
+ },
+ "locomotive": {
+  "direction": "+x",
+  "speed_mps": 4.6,
+  "front_x_formula": "-26 + 4.6*t",
+  "length_m": 5,
+  "local_origin": "front-bottom-center on the rails; parts extend toward -x",
+  "parts": {
+   "boiler": {
+    "shape": "cylinder along x",
+    "radius": 0.6,
+    "x_from": -0.3,
+    "x_to": -3.3,
+    "center_height": 1.3,
+    "color": "#1d1f22"
+   },
+   "smokebox_door": {
+    "shape": "disc at boiler front",
+    "x": -0.3,
+    "radius": 0.55,
+    "color": "#26282b"
+   },
+   "chimney": {
+    "shape": "cylinder flared at top",
+    "x": -0.8,
+    "base_height": 1.8,
+    "top_height": 2.6,
+    "radius": 0.18,
+    "top_radius": 0.26,
+    "color": "#1a1b1d"
+   },
+   "steam_dome": {
+    "shape": "half sphere on boiler",
+    "x": -2,
+    "radius": 0.3,
+    "color": "#c9a24a"
+   },
+   "cab": {
+    "shape": "box",
+    "x_from": -3.3,
+    "x_to": -4.8,
+    "height_from": 0.5,
+    "height_to": 2.6,
+    "width": 1.6,
+    "color": "#2f4a3a",
+    "roof_color": "#1d1f22",
+    "window_glow": "#ffcf7a"
+   },
+   "footplate": {
+    "shape": "box",
+    "x_from": 0,
+    "x_to": -5,
+    "height_from": 0.55,
+    "height_to": 0.7,
+    "width": 1.7,
+    "color": "#9b2d20"
+   },
+   "drive_wheels": {
+    "count_per_side": 3,
+    "x": [
+     -1,
+     -2,
+     -3
+    ],
+    "radius": 0.45,
+    "z": [
+     -0.6,
+     0.6
+    ],
+    "color": "#9b2d20",
+    "rim": "#c9a24a",
+    "rotation": "wheel_angle_rad from timeline"
+   },
+   "cowcatcher": {
+    "shape": "wedge",
+    "x_from": 0.4,
+    "x_to": 0,
+    "height_to": 0.55,
+    "color": "#9b2d20"
+   },
+   "headlamp": {
+    "x": 0,
+    "height": 1.9,
+    "color": "#ffe2a8",
+    "note": "warm glow"
+   }
+  }
+ },
+ "smoke": {
+  "emit_interval_s": 0.15,
+  "emit_from_t": -3,
+  "emit_to_t": 10,
+  "lifetime_s": 6,
+  "puff_k_emit_time": "te_k = -3.0 + 0.15*k, k = 0..86",
+  "position_at_age_a": "x = chimney_x(te) - 0.6*a + 0.3*sin(1.7*k);  y = 2.6 + 1.8*a/(1+0.35*a);  z = 0.35*a + 0.3*cos(2.3*k)",
+  "chimney_x_of_te": "-26 + 4.6*te - 0.8",
+  "radius_at_age": "0.35 + 0.55*a",
+  "opacity_at_age": "min(1, a/0.1) * 0.85*exp(-a/2.2)",
+  "lit_color": "#efe7d8",
+  "shadow_color": "#8a8f99",
+  "note": "puffs are only drawn for 0 <= a < 6; back-lit by the sun so edges glow warm"
+ },
+ "trees": {
+  "background": [
+   {
+    "id": 0,
+    "kind": "broadleaf",
+    "x": -37.43,
+    "z": -43.47,
+    "height": 10.21,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.82,
+    "tint": -0.86
+   },
+   {
+    "id": 1,
+    "kind": "broadleaf",
+    "x": 17.53,
+    "z": -38.48,
+    "height": 12.13,
+    "trunk_radius": 0.21,
+    "canopy_radius": 3.37,
+    "tint": 0.72
+   },
+   {
+    "id": 2,
+    "kind": "pine",
+    "x": 13.84,
+    "z": -35.33,
+    "height": 11.91,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.15,
+    "tint": 0.28
+   },
+   {
+    "id": 3,
+    "kind": "broadleaf",
+    "x": 38.98,
+    "z": -20.49,
+    "height": 10.75,
+    "trunk_radius": 0.26,
+    "canopy_radius": 2.71,
+    "tint": 0.19
+   },
+   {
+    "id": 4,
+    "kind": "pine",
+    "x": -48.53,
+    "z": -7.96,
+    "height": 11.42,
+    "trunk_radius": 0.36,
+    "canopy_radius": 1.97,
+    "tint": -0.91
+   },
+   {
+    "id": 5,
+    "kind": "broadleaf",
+    "x": 21.11,
+    "z": -19.23,
+    "height": 8.97,
+    "trunk_radius": 0.29,
+    "canopy_radius": 3.61,
+    "tint": -0.07
+   },
+   {
+    "id": 6,
+    "kind": "pine",
+    "x": 18.73,
+    "z": -43.04,
+    "height": 19.43,
+    "trunk_radius": 0.32,
+    "canopy_radius": 2.47,
+    "tint": -0.52
+   },
+   {
+    "id": 7,
+    "kind": "pine",
+    "x": 36.69,
+    "z": -33.68,
+    "height": 14.24,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.57,
+    "tint": -0.69
+   },
+   {
+    "id": 8,
+    "kind": "pine",
+    "x": -5.78,
+    "z": -32.35,
+    "height": 15.77,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.71,
+    "tint": -0.01
+   },
+   {
+    "id": 9,
+    "kind": "pine",
+    "x": -23.74,
+    "z": -13.38,
+    "height": 11.99,
+    "trunk_radius": 0.26,
+    "canopy_radius": 1.83,
+    "tint": -0.24
+   },
+   {
+    "id": 10,
+    "kind": "pine",
+    "x": -45.37,
+    "z": -12.06,
+    "height": 17.19,
+    "trunk_radius": 0.19,
+    "canopy_radius": 1.93,
+    "tint": 0.72
+   },
+   {
+    "id": 11,
+    "kind": "pine",
+    "x": -34.59,
+    "z": -30.4,
+    "height": 15.25,
+    "trunk_radius": 0.2,
+    "canopy_radius": 2.54,
+    "tint": 0.5
+   },
+   {
+    "id": 12,
+    "kind": "pine",
+    "x": 13.41,
+    "z": -23.2,
+    "height": 13.6,
+    "trunk_radius": 0.4,
+    "canopy_radius": 2.71,
+    "tint": -0.71
+   },
+   {
+    "id": 13,
+    "kind": "pine",
+    "x": -24.51,
+    "z": -16.83,
+    "height": 18.12,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.68,
+    "tint": 0.89
+   },
+   {
+    "id": 14,
+    "kind": "broadleaf",
+    "x": -49.51,
+    "z": -34.39,
+    "height": 10.87,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.8,
+    "tint": 0.92
+   },
+   {
+    "id": 15,
+    "kind": "broadleaf",
+    "x": 36.06,
+    "z": -43.88,
+    "height": 13.13,
+    "trunk_radius": 0.3,
+    "canopy_radius": 3.26,
+    "tint": 0.53
+   },
+   {
+    "id": 16,
+    "kind": "pine",
+    "x": 8.15,
+    "z": -18.12,
+    "height": 19.72,
+    "trunk_radius": 0.39,
+    "canopy_radius": 1.75,
+    "tint": -0.9
+   },
+   {
+    "id": 17,
+    "kind": "pine",
+    "x": 48.55,
+    "z": -30.45,
+    "height": 12.82,
+    "trunk_radius": 0.38,
+    "canopy_radius": 2.21,
+    "tint": -0.42
+   },
+   {
+    "id": 18,
+    "kind": "pine",
+    "x": 20.62,
+    "z": -34.18,
+    "height": 16.79,
+    "trunk_radius": 0.35,
+    "canopy_radius": 2.23,
+    "tint": -0.83
+   },
+   {
+    "id": 19,
+    "kind": "pine",
+    "x": -32.92,
+    "z": -18.45,
+    "height": 13.57,
+    "trunk_radius": 0.3,
+    "canopy_radius": 2.41,
+    "tint": 0.17
+   },
+   {
+    "id": 20,
+    "kind": "broadleaf",
+    "x": 36.98,
+    "z": -28.08,
+    "height": 8.22,
+    "trunk_radius": 0.4,
+    "canopy_radius": 2.68,
+    "tint": -0.32
+   },
+   {
+    "id": 21,
+    "kind": "pine",
+    "x": 40.14,
+    "z": -44.87,
+    "height": 13.92,
+    "trunk_radius": 0.23,
+    "canopy_radius": 1.61,
+    "tint": 0.56
+   },
+   {
+    "id": 22,
+    "kind": "pine",
+    "x": -5.45,
+    "z": -35.03,
+    "height": 11.29,
+    "trunk_radius": 0.26,
+    "canopy_radius": 2.34,
+    "tint": 0.76
+   },
+   {
+    "id": 23,
+    "kind": "pine",
+    "x": 41.96,
+    "z": -33.28,
+    "height": 14.14,
+    "trunk_radius": 0.22,
+    "canopy_radius": 1.64,
+    "tint": -0.63
+   },
+   {
+    "id": 24,
+    "kind": "pine",
+    "x": 1.57,
+    "z": -21.09,
+    "height": 17.31,
+    "trunk_radius": 0.35,
+    "canopy_radius": 1.73,
+    "tint": -0.29
+   },
+   {
+    "id": 25,
+    "kind": "pine",
+    "x": 45.94,
+    "z": -39.92,
+    "height": 17.35,
+    "trunk_radius": 0.36,
+    "canopy_radius": 2.36,
+    "tint": -0.4
+   },
+   {
+    "id": 26,
+    "kind": "broadleaf",
+    "x": 16.26,
+    "z": -29.68,
+    "height": 12.49,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.71,
+    "tint": -0.29
+   },
+   {
+    "id": 27,
+    "kind": "pine",
+    "x": 43.25,
+    "z": -44.92,
+    "height": 12.76,
+    "trunk_radius": 0.21,
+    "canopy_radius": 2.48,
+    "tint": 0.78
+   },
+   {
+    "id": 28,
+    "kind": "pine",
+    "x": 25.49,
+    "z": -21.25,
+    "height": 15.78,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.14,
+    "tint": 0.32
+   },
+   {
+    "id": 29,
+    "kind": "pine",
+    "x": -19.51,
+    "z": -19.46,
+    "height": 19.55,
+    "trunk_radius": 0.2,
+    "canopy_radius": 2.02,
+    "tint": 0.99
+   },
+   {
+    "id": 30,
+    "kind": "pine",
+    "x": -38.1,
+    "z": -23.78,
+    "height": 19.33,
+    "trunk_radius": 0.25,
+    "canopy_radius": 2.47,
+    "tint": 0.03
+   },
+   {
+    "id": 31,
+    "kind": "pine",
+    "x": -14.13,
+    "z": -36.28,
+    "height": 18.2,
+    "trunk_radius": 0.3,
+    "canopy_radius": 2.06,
+    "tint": 0.97
+   },
+   {
+    "id": 32,
+    "kind": "pine",
+    "x": -33.67,
+    "z": -36.98,
+    "height": 15.1,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.58,
+    "tint": -0.22
+   },
+   {
+    "id": 33,
+    "kind": "broadleaf",
+    "x": 43.66,
+    "z": -19.96,
+    "height": 11.93,
+    "trunk_radius": 0.39,
+    "canopy_radius": 3.33,
+    "tint": 0.91
+   },
+   {
+    "id": 34,
+    "kind": "broadleaf",
+    "x": 13.17,
+    "z": -39.77,
+    "height": 8.57,
+    "trunk_radius": 0.31,
+    "canopy_radius": 3.59,
+    "tint": -0.67
+   },
+   {
+    "id": 35,
+    "kind": "pine",
+    "x": -30.37,
+    "z": -13.26,
+    "height": 14.45,
+    "trunk_radius": 0.19,
+    "canopy_radius": 1.72,
+    "tint": 0.71
+   },
+   {
+    "id": 36,
+    "kind": "pine",
+    "x": 36.27,
+    "z": -14.16,
+    "height": 13.74,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.09,
+    "tint": 0.24
+   },
+   {
+    "id": 37,
+    "kind": "pine",
+    "x": -1.66,
+    "z": -4.71,
+    "height": 17.52,
+    "trunk_radius": 0.22,
+    "canopy_radius": 1.93,
+    "tint": 0.79
+   },
+   {
+    "id": 38,
+    "kind": "broadleaf",
+    "x": 45.43,
+    "z": -43.69,
+    "height": 9.81,
+    "trunk_radius": 0.3,
+    "canopy_radius": 3.26,
+    "tint": 0.85
+   },
+   {
+    "id": 39,
+    "kind": "broadleaf",
+    "x": -14.85,
+    "z": -39.71,
+    "height": 12.81,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.91,
+    "tint": 0.56
+   },
+   {
+    "id": 40,
+    "kind": "broadleaf",
+    "x": 31.68,
+    "z": -4.69,
+    "height": 12.42,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.9,
+    "tint": 0.23
+   },
+   {
+    "id": 41,
+    "kind": "pine",
+    "x": -30.82,
+    "z": -30.02,
+    "height": 19.72,
+    "trunk_radius": 0.38,
+    "canopy_radius": 2.65,
+    "tint": 0.96
+   },
+   {
+    "id": 42,
+    "kind": "pine",
+    "x": -28.22,
+    "z": -17.79,
+    "height": 17.23,
+    "trunk_radius": 0.33,
+    "canopy_radius": 2.54,
+    "tint": -0.06
+   },
+   {
+    "id": 43,
+    "kind": "pine",
+    "x": -48.9,
+    "z": -11.6,
+    "height": 14.98,
+    "trunk_radius": 0.39,
+    "canopy_radius": 2.13,
+    "tint": 0.02
+   },
+   {
+    "id": 44,
+    "kind": "pine",
+    "x": -36.78,
+    "z": -35.46,
+    "height": 16.03,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.47,
+    "tint": 0.53
+   },
+   {
+    "id": 45,
+    "kind": "pine",
+    "x": -42.03,
+    "z": -40.75,
+    "height": 15,
+    "trunk_radius": 0.39,
+    "canopy_radius": 1.66,
+    "tint": -0.15
+   },
+   {
+    "id": 46,
+    "kind": "pine",
+    "x": 36.69,
+    "z": -17.16,
+    "height": 19.53,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.5,
+    "tint": 0.18
+   },
+   {
+    "id": 47,
+    "kind": "pine",
+    "x": -14.11,
+    "z": -21.39,
+    "height": 12.39,
+    "trunk_radius": 0.43,
+    "canopy_radius": 2.39,
+    "tint": -0.84
+   },
+   {
+    "id": 48,
+    "kind": "broadleaf",
+    "x": 12.55,
+    "z": -28.9,
+    "height": 11.51,
+    "trunk_radius": 0.42,
+    "canopy_radius": 3.29,
+    "tint": -0.09
+   },
+   {
+    "id": 49,
+    "kind": "pine",
+    "x": -6.14,
+    "z": -26.83,
+    "height": 17.69,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.22,
+    "tint": 0.44
+   },
+   {
+    "id": 50,
+    "kind": "broadleaf",
+    "x": -20.62,
+    "z": -17.26,
+    "height": 14,
+    "trunk_radius": 0.41,
+    "canopy_radius": 3.91,
+    "tint": 0.31
+   },
+   {
+    "id": 51,
+    "kind": "pine",
+    "x": 21.04,
+    "z": -36.36,
+    "height": 15.43,
+    "trunk_radius": 0.41,
+    "canopy_radius": 2.55,
+    "tint": -0.09
+   },
+   {
+    "id": 52,
+    "kind": "broadleaf",
+    "x": 15.03,
+    "z": -43.1,
+    "height": 9.31,
+    "trunk_radius": 0.2,
+    "canopy_radius": 3.22,
+    "tint": -0.03
+   },
+   {
+    "id": 53,
+    "kind": "pine",
+    "x": -23.34,
+    "z": -6.15,
+    "height": 14.01,
+    "trunk_radius": 0.2,
+    "canopy_radius": 2.39,
+    "tint": -0.62
+   },
+   {
+    "id": 54,
+    "kind": "pine",
+    "x": 6.03,
+    "z": -29.12,
+    "height": 11.85,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.49,
+    "tint": 0.34
+   },
+   {
+    "id": 55,
+    "kind": "broadleaf",
+    "x": -29.37,
+    "z": -23.63,
+    "height": 8.54,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.46,
+    "tint": 0.56
+   },
+   {
+    "id": 56,
+    "kind": "pine",
+    "x": 28.58,
+    "z": -42.47,
+    "height": 13.14,
+    "trunk_radius": 0.2,
+    "canopy_radius": 1.68,
+    "tint": 0.64
+   },
+   {
+    "id": 57,
+    "kind": "pine",
+    "x": -42.74,
+    "z": -43.71,
+    "height": 16.87,
+    "trunk_radius": 0.23,
+    "canopy_radius": 2.15,
+    "tint": -0.07
+   },
+   {
+    "id": 58,
+    "kind": "pine",
+    "x": 29,
+    "z": -9.65,
+    "height": 16.04,
+    "trunk_radius": 0.41,
+    "canopy_radius": 2.79,
+    "tint": 0.27
+   },
+   {
+    "id": 59,
+    "kind": "pine",
+    "x": 18.46,
+    "z": -31.45,
+    "height": 14.63,
+    "trunk_radius": 0.36,
+    "canopy_radius": 2.03,
+    "tint": 0.61
+   },
+   {
+    "id": 60,
+    "kind": "pine",
+    "x": -10.17,
+    "z": -11.45,
+    "height": 16.13,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.2,
+    "tint": -0.42
+   },
+   {
+    "id": 61,
+    "kind": "pine",
+    "x": 35.91,
+    "z": -41.66,
+    "height": 14.59,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.2,
+    "tint": -0.95
+   },
+   {
+    "id": 62,
+    "kind": "broadleaf",
+    "x": 6.38,
+    "z": -32.81,
+    "height": 8.41,
+    "trunk_radius": 0.23,
+    "canopy_radius": 3.29,
+    "tint": -0.53
+   },
+   {
+    "id": 63,
+    "kind": "broadleaf",
+    "x": 29.11,
+    "z": -24.2,
+    "height": 11.54,
+    "trunk_radius": 0.38,
+    "canopy_radius": 3.67,
+    "tint": -0.75
+   },
+   {
+    "id": 64,
+    "kind": "pine",
+    "x": -36.7,
+    "z": -9.33,
+    "height": 16.84,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.35,
+    "tint": -0.42
+   },
+   {
+    "id": 65,
+    "kind": "broadleaf",
+    "x": 48.28,
+    "z": -9.5,
+    "height": 10.59,
+    "trunk_radius": 0.32,
+    "canopy_radius": 3.87,
+    "tint": -0.85
+   },
+   {
+    "id": 66,
+    "kind": "broadleaf",
+    "x": -21.83,
+    "z": -41.7,
+    "height": 13.7,
+    "trunk_radius": 0.36,
+    "canopy_radius": 3.7,
+    "tint": 0.65
+   },
+   {
+    "id": 67,
+    "kind": "broadleaf",
+    "x": 18.75,
+    "z": -20.75,
+    "height": 11.6,
+    "trunk_radius": 0.35,
+    "canopy_radius": 3.53,
+    "tint": -0.04
+   },
+   {
+    "id": 68,
+    "kind": "broadleaf",
+    "x": -36.34,
+    "z": -21.78,
+    "height": 11.45,
+    "trunk_radius": 0.19,
+    "canopy_radius": 3.27,
+    "tint": 0.25
+   },
+   {
+    "id": 69,
+    "kind": "pine",
+    "x": -39.95,
+    "z": -33.71,
+    "height": 14.64,
+    "trunk_radius": 0.33,
+    "canopy_radius": 2.67,
+    "tint": -0.84
+   },
+   {
+    "id": 70,
+    "kind": "broadleaf",
+    "x": 27.85,
+    "z": -12.66,
+    "height": 12.58,
+    "trunk_radius": 0.24,
+    "canopy_radius": 3.37,
+    "tint": -0.77
+   },
+   {
+    "id": 71,
+    "kind": "broadleaf",
+    "x": 41.8,
+    "z": -15.6,
+    "height": 10.15,
+    "trunk_radius": 0.42,
+    "canopy_radius": 3.03,
+    "tint": 0.3
+   },
+   {
+    "id": 72,
+    "kind": "pine",
+    "x": -27.43,
+    "z": -36.86,
+    "height": 14.13,
+    "trunk_radius": 0.39,
+    "canopy_radius": 1.72,
+    "tint": -0.88
+   },
+   {
+    "id": 73,
+    "kind": "pine",
+    "x": -40.91,
+    "z": -6.93,
+    "height": 12.13,
+    "trunk_radius": 0.32,
+    "canopy_radius": 1.86,
+    "tint": -0.65
+   },
+   {
+    "id": 74,
+    "kind": "broadleaf",
+    "x": -14.97,
+    "z": -10.49,
+    "height": 9.75,
+    "trunk_radius": 0.35,
+    "canopy_radius": 2.9,
+    "tint": -0.37
+   },
+   {
+    "id": 75,
+    "kind": "pine",
+    "x": -8.75,
+    "z": -20.53,
+    "height": 12.14,
+    "trunk_radius": 0.24,
+    "canopy_radius": 2.23,
+    "tint": 0.43
+   },
+   {
+    "id": 76,
+    "kind": "pine",
+    "x": 44.01,
+    "z": -23.58,
+    "height": 18.88,
+    "trunk_radius": 0.26,
+    "canopy_radius": 2.59,
+    "tint": 0.76
+   },
+   {
+    "id": 77,
+    "kind": "pine",
+    "x": 17.14,
+    "z": -25.96,
+    "height": 13.72,
+    "trunk_radius": 0.22,
+    "canopy_radius": 1.89,
+    "tint": -0.44
+   },
+   {
+    "id": 78,
+    "kind": "pine",
+    "x": -24.96,
+    "z": -26.57,
+    "height": 15.9,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.73,
+    "tint": 0.75
+   },
+   {
+    "id": 79,
+    "kind": "pine",
+    "x": -20.53,
+    "z": -23.76,
+    "height": 12.62,
+    "trunk_radius": 0.19,
+    "canopy_radius": 1.71,
+    "tint": -0.35
+   },
+   {
+    "id": 80,
+    "kind": "broadleaf",
+    "x": 41.84,
+    "z": -38.43,
+    "height": 13.63,
+    "trunk_radius": 0.36,
+    "canopy_radius": 2.58,
+    "tint": 0.45
+   },
+   {
+    "id": 81,
+    "kind": "pine",
+    "x": 35.67,
+    "z": -6.63,
+    "height": 16.71,
+    "trunk_radius": 0.37,
+    "canopy_radius": 2.16,
+    "tint": -0.45
+   },
+   {
+    "id": 82,
+    "kind": "broadleaf",
+    "x": 1.56,
+    "z": -7.5,
+    "height": 9.59,
+    "trunk_radius": 0.3,
+    "canopy_radius": 2.43,
+    "tint": 0.61
+   },
+   {
+    "id": 83,
+    "kind": "pine",
+    "x": 1.01,
+    "z": -9.9,
+    "height": 14.14,
+    "trunk_radius": 0.42,
+    "canopy_radius": 1.84,
+    "tint": 0.24
+   },
+   {
+    "id": 84,
+    "kind": "pine",
+    "x": 6.86,
+    "z": -3.65,
+    "height": 11.87,
+    "trunk_radius": 0.31,
+    "canopy_radius": 2.17,
+    "tint": 0.07
+   },
+   {
+    "id": 85,
+    "kind": "pine",
+    "x": 32.17,
+    "z": -27.03,
+    "height": 17.52,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.63,
+    "tint": -0.36
+   },
+   {
+    "id": 86,
+    "kind": "pine",
+    "x": 17.18,
+    "z": -40.89,
+    "height": 12.87,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.42,
+    "tint": 0.64
+   },
+   {
+    "id": 87,
+    "kind": "pine",
+    "x": -4.09,
+    "z": -23.84,
+    "height": 16.79,
+    "trunk_radius": 0.21,
+    "canopy_radius": 2.6,
+    "tint": 0.63
+   },
+   {
+    "id": 88,
+    "kind": "broadleaf",
+    "x": 40.58,
+    "z": -28.16,
+    "height": 12.13,
+    "trunk_radius": 0.28,
+    "canopy_radius": 3.37,
+    "tint": -0.21
+   },
+   {
+    "id": 89,
+    "kind": "broadleaf",
+    "x": 16.56,
+    "z": -19.4,
+    "height": 9.5,
+    "trunk_radius": 0.35,
+    "canopy_radius": 3.86,
+    "tint": -0.66
+   },
+   {
+    "id": 90,
+    "kind": "broadleaf",
+    "x": -49.29,
+    "z": -29.6,
+    "height": 13.1,
+    "trunk_radius": 0.4,
+    "canopy_radius": 2.63,
+    "tint": -0.34
+   },
+   {
+    "id": 91,
+    "kind": "broadleaf",
+    "x": 16.42,
+    "z": -22.39,
+    "height": 10.4,
+    "trunk_radius": 0.43,
+    "canopy_radius": 3.07,
+    "tint": -0.41
+   },
+   {
+    "id": 92,
+    "kind": "pine",
+    "x": 29.93,
+    "z": -11.91,
+    "height": 18.14,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.32,
+    "tint": -0.41
+   },
+   {
+    "id": 93,
+    "kind": "broadleaf",
+    "x": 1.07,
+    "z": -44.8,
+    "height": 9.79,
+    "trunk_radius": 0.27,
+    "canopy_radius": 3.23,
+    "tint": 0.88
+   },
+   {
+    "id": 94,
+    "kind": "broadleaf",
+    "x": -32.12,
+    "z": -32.8,
+    "height": 8.76,
+    "trunk_radius": 0.27,
+    "canopy_radius": 3.8,
+    "tint": 0.33
+   },
+   {
+    "id": 95,
+    "kind": "pine",
+    "x": 29.52,
+    "z": -4.01,
+    "height": 17.21,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.2,
+    "tint": 0.69
+   },
+   {
+    "id": 96,
+    "kind": "pine",
+    "x": 43.94,
+    "z": -36.53,
+    "height": 18.69,
+    "trunk_radius": 0.36,
+    "canopy_radius": 2.52,
+    "tint": -0.77
+   },
+   {
+    "id": 97,
+    "kind": "pine",
+    "x": 25.52,
+    "z": -31.58,
+    "height": 12.53,
+    "trunk_radius": 0.23,
+    "canopy_radius": 2.59,
+    "tint": -0.38
+   },
+   {
+    "id": 98,
+    "kind": "pine",
+    "x": -24.14,
+    "z": -43.95,
+    "height": 13.58,
+    "trunk_radius": 0.23,
+    "canopy_radius": 2.69,
+    "tint": 0.57
+   },
+   {
+    "id": 99,
+    "kind": "pine",
+    "x": -48.05,
+    "z": -32.38,
+    "height": 19.07,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.12,
+    "tint": 0.88
+   },
+   {
+    "id": 100,
+    "kind": "pine",
+    "x": 33.55,
+    "z": -35.17,
+    "height": 14.42,
+    "trunk_radius": 0.25,
+    "canopy_radius": 2.74,
+    "tint": -0.81
+   },
+   {
+    "id": 101,
+    "kind": "broadleaf",
+    "x": -33,
+    "z": -42.12,
+    "height": 12.12,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.64,
+    "tint": -0.86
+   },
+   {
+    "id": 102,
+    "kind": "broadleaf",
+    "x": 46.71,
+    "z": -25.63,
+    "height": 11.35,
+    "trunk_radius": 0.2,
+    "canopy_radius": 3.17,
+    "tint": 0.71
+   },
+   {
+    "id": 103,
+    "kind": "broadleaf",
+    "x": 44.84,
+    "z": -32.87,
+    "height": 12.37,
+    "trunk_radius": 0.39,
+    "canopy_radius": 3.58,
+    "tint": -0.99
+   },
+   {
+    "id": 104,
+    "kind": "pine",
+    "x": 7.36,
+    "z": -41.16,
+    "height": 17.19,
+    "trunk_radius": 0.4,
+    "canopy_radius": 2.59,
+    "tint": -0.26
+   },
+   {
+    "id": 105,
+    "kind": "broadleaf",
+    "x": 11.97,
+    "z": -11.13,
+    "height": 10.26,
+    "trunk_radius": 0.43,
+    "canopy_radius": 3.74,
+    "tint": -0.66
+   },
+   {
+    "id": 106,
+    "kind": "pine",
+    "x": -8.95,
+    "z": -35.01,
+    "height": 11.84,
+    "trunk_radius": 0.36,
+    "canopy_radius": 2.22,
+    "tint": 0.46
+   },
+   {
+    "id": 107,
+    "kind": "broadleaf",
+    "x": -37.21,
+    "z": -29.73,
+    "height": 10.63,
+    "trunk_radius": 0.31,
+    "canopy_radius": 3.46,
+    "tint": 0.87
+   },
+   {
+    "id": 108,
+    "kind": "broadleaf",
+    "x": 23.12,
+    "z": -31.76,
+    "height": 12.4,
+    "trunk_radius": 0.37,
+    "canopy_radius": 2.57,
+    "tint": 0.49
+   },
+   {
+    "id": 109,
+    "kind": "broadleaf",
+    "x": 10.53,
+    "z": -13.51,
+    "height": 13.37,
+    "trunk_radius": 0.37,
+    "canopy_radius": 3.56,
+    "tint": -0.97
+   },
+   {
+    "id": 110,
+    "kind": "pine",
+    "x": -24.7,
+    "z": -34.14,
+    "height": 13.46,
+    "trunk_radius": 0.33,
+    "canopy_radius": 2.48,
+    "tint": 0.61
+   },
+   {
+    "id": 111,
+    "kind": "pine",
+    "x": -1.44,
+    "z": -39.69,
+    "height": 19.13,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.17,
+    "tint": 0.21
+   },
+   {
+    "id": 112,
+    "kind": "pine",
+    "x": 25.41,
+    "z": -42.97,
+    "height": 15,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.56,
+    "tint": 0.63
+   },
+   {
+    "id": 113,
+    "kind": "pine",
+    "x": 23.25,
+    "z": -3.74,
+    "height": 14.96,
+    "trunk_radius": 0.32,
+    "canopy_radius": 2.57,
+    "tint": 0.94
+   },
+   {
+    "id": 114,
+    "kind": "pine",
+    "x": -2.18,
+    "z": -42.6,
+    "height": 11.15,
+    "trunk_radius": 0.39,
+    "canopy_radius": 2.63,
+    "tint": -0.88
+   },
+   {
+    "id": 115,
+    "kind": "broadleaf",
+    "x": -37.58,
+    "z": -12.8,
+    "height": 8.99,
+    "trunk_radius": 0.39,
+    "canopy_radius": 3.16,
+    "tint": 0.51
+   },
+   {
+    "id": 116,
+    "kind": "pine",
+    "x": -6.64,
+    "z": -11.05,
+    "height": 14.31,
+    "trunk_radius": 0.27,
+    "canopy_radius": 1.75,
+    "tint": 0.68
+   },
+   {
+    "id": 117,
+    "kind": "pine",
+    "x": -8.02,
+    "z": -32.69,
+    "height": 12.76,
+    "trunk_radius": 0.2,
+    "canopy_radius": 1.75,
+    "tint": 0.89
+   },
+   {
+    "id": 118,
+    "kind": "pine",
+    "x": 14.05,
+    "z": -8.39,
+    "height": 17.35,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.66,
+    "tint": -0.77
+   },
+   {
+    "id": 119,
+    "kind": "broadleaf",
+    "x": 31.87,
+    "z": -16.89,
+    "height": 9.27,
+    "trunk_radius": 0.36,
+    "canopy_radius": 3.68,
+    "tint": -0.25
+   },
+   {
+    "id": 120,
+    "kind": "broadleaf",
+    "x": -11.04,
+    "z": -39.6,
+    "height": 11.05,
+    "trunk_radius": 0.31,
+    "canopy_radius": 2.67,
+    "tint": -0.2
+   },
+   {
+    "id": 121,
+    "kind": "pine",
+    "x": 30.02,
+    "z": -27.58,
+    "height": 12.41,
+    "trunk_radius": 0.4,
+    "canopy_radius": 2.51,
+    "tint": -0.72
+   },
+   {
+    "id": 122,
+    "kind": "pine",
+    "x": 27.04,
+    "z": -15.59,
+    "height": 14.98,
+    "trunk_radius": 0.22,
+    "canopy_radius": 2.25,
+    "tint": 0.04
+   },
+   {
+    "id": 123,
+    "kind": "pine",
+    "x": 20.01,
+    "z": -25.84,
+    "height": 19.33,
+    "trunk_radius": 0.37,
+    "canopy_radius": 1.69,
+    "tint": 0.02
+   },
+   {
+    "id": 124,
+    "kind": "broadleaf",
+    "x": -10.37,
+    "z": -41.76,
+    "height": 9.94,
+    "trunk_radius": 0.25,
+    "canopy_radius": 2.93,
+    "tint": -0.84
+   },
+   {
+    "id": 125,
+    "kind": "broadleaf",
+    "x": -11.55,
+    "z": -27.18,
+    "height": 12.38,
+    "trunk_radius": 0.25,
+    "canopy_radius": 3.79,
+    "tint": 0.53
+   },
+   {
+    "id": 126,
+    "kind": "broadleaf",
+    "x": -49.68,
+    "z": -23.98,
+    "height": 12.41,
+    "trunk_radius": 0.24,
+    "canopy_radius": 3.56,
+    "tint": 1
+   },
+   {
+    "id": 127,
+    "kind": "pine",
+    "x": -1.4,
+    "z": -19.24,
+    "height": 16.22,
+    "trunk_radius": 0.31,
+    "canopy_radius": 2.1,
+    "tint": 0
+   },
+   {
+    "id": 128,
+    "kind": "pine",
+    "x": 43.44,
+    "z": -4.59,
+    "height": 15.54,
+    "trunk_radius": 0.28,
+    "canopy_radius": 2.42,
+    "tint": 0.57
+   },
+   {
+    "id": 129,
+    "kind": "pine",
+    "x": -15.82,
+    "z": -44.99,
+    "height": 15.15,
+    "trunk_radius": 0.33,
+    "canopy_radius": 1.73,
+    "tint": 0.64
+   },
+   {
+    "id": 130,
+    "kind": "pine",
+    "x": 31.5,
+    "z": -32.44,
+    "height": 11.84,
+    "trunk_radius": 0.31,
+    "canopy_radius": 2.01,
+    "tint": -0.25
+   },
+   {
+    "id": 131,
+    "kind": "broadleaf",
+    "x": -41.13,
+    "z": -19.79,
+    "height": 8.75,
+    "trunk_radius": 0.28,
+    "canopy_radius": 3.76,
+    "tint": 0.64
+   },
+   {
+    "id": 132,
+    "kind": "pine",
+    "x": -26.62,
+    "z": -43.68,
+    "height": 13.03,
+    "trunk_radius": 0.37,
+    "canopy_radius": 1.75,
+    "tint": -0.1
+   },
+   {
+    "id": 133,
+    "kind": "pine",
+    "x": -20.49,
+    "z": -12.86,
+    "height": 18.74,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.78,
+    "tint": 0.1
+   },
+   {
+    "id": 134,
+    "kind": "broadleaf",
+    "x": -28.69,
+    "z": -33.5,
+    "height": 12.24,
+    "trunk_radius": 0.33,
+    "canopy_radius": 2.5,
+    "tint": 0.19
+   },
+   {
+    "id": 135,
+    "kind": "pine",
+    "x": -11.23,
+    "z": -24.84,
+    "height": 18.52,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.31,
+    "tint": 0.95
+   },
+   {
+    "id": 136,
+    "kind": "broadleaf",
+    "x": 4.17,
+    "z": -43.55,
+    "height": 12.27,
+    "trunk_radius": 0.3,
+    "canopy_radius": 2.71,
+    "tint": 0.45
+   },
+   {
+    "id": 137,
+    "kind": "broadleaf",
+    "x": -27.18,
+    "z": -13.06,
+    "height": 12.79,
+    "trunk_radius": 0.38,
+    "canopy_radius": 3.21,
+    "tint": 0.95
+   },
+   {
+    "id": 138,
+    "kind": "broadleaf",
+    "x": 24.08,
+    "z": -6.54,
+    "height": 12.83,
+    "trunk_radius": 0.29,
+    "canopy_radius": 3.02,
+    "tint": 0.29
+   },
+   {
+    "id": 139,
+    "kind": "pine",
+    "x": 12.92,
+    "z": -13.86,
+    "height": 12.82,
+    "trunk_radius": 0.21,
+    "canopy_radius": 2.74,
+    "tint": 0.55
+   },
+   {
+    "id": 140,
+    "kind": "pine",
+    "x": -20.84,
+    "z": -36.71,
+    "height": 16.06,
+    "trunk_radius": 0.23,
+    "canopy_radius": 2.05,
+    "tint": -0.25
+   },
+   {
+    "id": 141,
+    "kind": "broadleaf",
+    "x": -3.99,
+    "z": -7.89,
+    "height": 12.91,
+    "trunk_radius": 0.27,
+    "canopy_radius": 2.74,
+    "tint": 0.93
+   },
+   {
+    "id": 142,
+    "kind": "pine",
+    "x": 3.04,
+    "z": -33.56,
+    "height": 12.96,
+    "trunk_radius": 0.33,
+    "canopy_radius": 1.68,
+    "tint": 0.93
+   },
+   {
+    "id": 143,
+    "kind": "pine",
+    "x": 33.49,
+    "z": -13.43,
+    "height": 14.39,
+    "trunk_radius": 0.19,
+    "canopy_radius": 1.81,
+    "tint": -0.26
+   },
+   {
+    "id": 144,
+    "kind": "pine",
+    "x": -44.74,
+    "z": -28.97,
+    "height": 18.51,
+    "trunk_radius": 0.32,
+    "canopy_radius": 2.47,
+    "tint": 0.81
+   },
+   {
+    "id": 145,
+    "kind": "pine",
+    "x": -21.41,
+    "z": -20.91,
+    "height": 11.01,
+    "trunk_radius": 0.26,
+    "canopy_radius": 2.19,
+    "tint": 0.51
+   },
+   {
+    "id": 146,
+    "kind": "pine",
+    "x": 12.65,
+    "z": -16.72,
+    "height": 14.79,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.47,
+    "tint": -0.2
+   },
+   {
+    "id": 147,
+    "kind": "broadleaf",
+    "x": -25.13,
+    "z": -39.7,
+    "height": 10.38,
+    "trunk_radius": 0.33,
+    "canopy_radius": 3.73,
+    "tint": 0.73
+   },
+   {
+    "id": 148,
+    "kind": "pine",
+    "x": -27.28,
+    "z": -20.1,
+    "height": 16.4,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.31,
+    "tint": 0.18
+   },
+   {
+    "id": 149,
+    "kind": "pine",
+    "x": 48.01,
+    "z": -3.87,
+    "height": 12.89,
+    "trunk_radius": 0.19,
+    "canopy_radius": 2.29,
+    "tint": -0.45
+   },
+   {
+    "id": 150,
+    "kind": "broadleaf",
+    "x": 22.56,
+    "z": -22.77,
+    "height": 10.65,
+    "trunk_radius": 0.19,
+    "canopy_radius": 3.61,
+    "tint": -0.44
+   },
+   {
+    "id": 151,
+    "kind": "pine",
+    "x": -39.49,
+    "z": -21.38,
+    "height": 12.8,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.69,
+    "tint": -0.77
+   },
+   {
+    "id": 152,
+    "kind": "pine",
+    "x": 22.89,
+    "z": -14.01,
+    "height": 13.85,
+    "trunk_radius": 0.36,
+    "canopy_radius": 1.77,
+    "tint": 0.23
+   },
+   {
+    "id": 153,
+    "kind": "broadleaf",
+    "x": 34.64,
+    "z": -9.2,
+    "height": 10.63,
+    "trunk_radius": 0.2,
+    "canopy_radius": 2.88,
+    "tint": 0.42
+   },
+   {
+    "id": 154,
+    "kind": "broadleaf",
+    "x": 34.86,
+    "z": -32.24,
+    "height": 12.36,
+    "trunk_radius": 0.24,
+    "canopy_radius": 3.57,
+    "tint": 0.36
+   },
+   {
+    "id": 155,
+    "kind": "pine",
+    "x": -10.76,
+    "z": -44.62,
+    "height": 16,
+    "trunk_radius": 0.2,
+    "canopy_radius": 2.44,
+    "tint": 0.22
+   },
+   {
+    "id": 156,
+    "kind": "pine",
+    "x": -16.79,
+    "z": -22.72,
+    "height": 15.87,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.11,
+    "tint": -0.4
+   },
+   {
+    "id": 157,
+    "kind": "pine",
+    "x": 8.3,
+    "z": -9.92,
+    "height": 18.48,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.68,
+    "tint": -0.68
+   },
+   {
+    "id": 158,
+    "kind": "broadleaf",
+    "x": 29.9,
+    "z": -20.8,
+    "height": 13.73,
+    "trunk_radius": 0.36,
+    "canopy_radius": 3.56,
+    "tint": 0.51
+   },
+   {
+    "id": 159,
+    "kind": "pine",
+    "x": 39.69,
+    "z": -32.13,
+    "height": 13.44,
+    "trunk_radius": 0.4,
+    "canopy_radius": 1.71,
+    "tint": 0.49
+   },
+   {
+    "id": 160,
+    "kind": "broadleaf",
+    "x": -10.1,
+    "z": -6.92,
+    "height": 10.77,
+    "trunk_radius": 0.21,
+    "canopy_radius": 3.54,
+    "tint": 0.94
+   },
+   {
+    "id": 161,
+    "kind": "pine",
+    "x": 18.79,
+    "z": -16.82,
+    "height": 16.46,
+    "trunk_radius": 0.22,
+    "canopy_radius": 1.84,
+    "tint": -0.78
+   },
+   {
+    "id": 162,
+    "kind": "pine",
+    "x": -42.22,
+    "z": -13.24,
+    "height": 16.24,
+    "trunk_radius": 0.33,
+    "canopy_radius": 1.89,
+    "tint": 0.97
+   },
+   {
+    "id": 163,
+    "kind": "pine",
+    "x": -0.46,
+    "z": -13.37,
+    "height": 19.43,
+    "trunk_radius": 0.4,
+    "canopy_radius": 1.8,
+    "tint": -0.33
+   },
+   {
+    "id": 164,
+    "kind": "pine",
+    "x": 34.97,
+    "z": -26.53,
+    "height": 18.94,
+    "trunk_radius": 0.41,
+    "canopy_radius": 2.52,
+    "tint": -0.29
+   },
+   {
+    "id": 165,
+    "kind": "pine",
+    "x": -8.79,
+    "z": -23.53,
+    "height": 18.15,
+    "trunk_radius": 0.24,
+    "canopy_radius": 1.95,
+    "tint": 0.37
+   },
+   {
+    "id": 166,
+    "kind": "pine",
+    "x": -23.96,
+    "z": -20.07,
+    "height": 12.29,
+    "trunk_radius": 0.27,
+    "canopy_radius": 1.74,
+    "tint": -0.13
+   },
+   {
+    "id": 167,
+    "kind": "pine",
+    "x": -45.53,
+    "z": -38.3,
+    "height": 12.96,
+    "trunk_radius": 0.34,
+    "canopy_radius": 2.56,
+    "tint": 0.35
+   },
+   {
+    "id": 168,
+    "kind": "pine",
+    "x": -1.44,
+    "z": -31.63,
+    "height": 13.54,
+    "trunk_radius": 0.29,
+    "canopy_radius": 2.19,
+    "tint": 0.21
+   },
+   {
+    "id": 169,
+    "kind": "pine",
+    "x": 8.15,
+    "z": -26.38,
+    "height": 17.62,
+    "trunk_radius": 0.33,
+    "canopy_radius": 2.16,
+    "tint": -0.57
+   }
+  ],
+  "foreground_framing": [
+   {
+    "id": "fg0",
+    "kind": "pine",
+    "x": -22,
+    "z": 6,
+    "height": 18,
+    "trunk_radius": 0.42,
+    "canopy_radius": 2.2,
+    "tint": -0.4
+   },
+   {
+    "id": "fg1",
+    "kind": "pine",
+    "x": -12.5,
+    "z": 7.2,
+    "height": 20,
+    "trunk_radius": 0.5,
+    "canopy_radius": 2.4,
+    "tint": 0.2
+   }
+  ],
+  "ferns": [
+   {
+    "x": -5.49,
+    "z": 3.56,
+    "size": 0.53,
+    "tint": -0.21
+   },
+   {
+    "x": 41.14,
+    "z": -3.14,
+    "size": 0.33,
+    "tint": 0.35
+   },
+   {
+    "x": 36.89,
+    "z": 2.14,
+    "size": 0.51,
+    "tint": 0.4
+   },
+   {
+    "x": 5.19,
+    "z": -4.08,
+    "size": 0.66,
+    "tint": 0.87
+   },
+   {
+    "x": 5.79,
+    "z": -2.87,
+    "size": 0.69,
+    "tint": -0.71
+   },
+   {
+    "x": -31.95,
+    "z": 3.67,
+    "size": 0.72,
+    "tint": 0.44
+   },
+   {
+    "x": 5.47,
+    "z": 2.68,
+    "size": 0.77,
+    "tint": -0.25
+   },
+   {
+    "x": 32.19,
+    "z": -3.76,
+    "size": 0.32,
+    "tint": -0.12
+   },
+   {
+    "x": 10.7,
+    "z": 2.94,
+    "size": 0.44,
+    "tint": 0.88
+   },
+   {
+    "x": 43.25,
+    "z": -2.02,
+    "size": 0.44,
+    "tint": -0.01
+   },
+   {
+    "x": -40.89,
+    "z": -3.33,
+    "size": 0.55,
+    "tint": 0.61
+   },
+   {
+    "x": 32.23,
+    "z": 3.15,
+    "size": 0.73,
+    "tint": -0.25
+   },
+   {
+    "x": 26.54,
+    "z": 3.27,
+    "size": 0.32,
+    "tint": 0.29
+   },
+   {
+    "x": -30.26,
+    "z": -1.91,
+    "size": 0.79,
+    "tint": -0.56
+   },
+   {
+    "x": -13.31,
+    "z": -2.41,
+    "size": 0.8,
+    "tint": 0.62
+   },
+   {
+    "x": 46.18,
+    "z": -2.54,
+    "size": 0.68,
+    "tint": 0.21
+   },
+   {
+    "x": 39.81,
+    "z": 3.7,
+    "size": 0.68,
+    "tint": 0.35
+   },
+   {
+    "x": -24.02,
+    "z": 2.25,
+    "size": 0.42,
+    "tint": -0.72
+   },
+   {
+    "x": 43.74,
+    "z": 1.99,
+    "size": 0.57,
+    "tint": 0.29
+   },
+   {
+    "x": -15.62,
+    "z": -3.43,
+    "size": 0.64,
+    "tint": -0.55
+   },
+   {
+    "x": 41.13,
+    "z": -2.19,
+    "size": 0.34,
+    "tint": -0.52
+   },
+   {
+    "x": -40.29,
+    "z": 3.3,
+    "size": 0.34,
+    "tint": 0.77
+   },
+   {
+    "x": 0.58,
+    "z": -2.16,
+    "size": 0.49,
+    "tint": 0.39
+   },
+   {
+    "x": -8.78,
+    "z": 3.53,
+    "size": 0.65,
+    "tint": 0.8
+   },
+   {
+    "x": 49.42,
+    "z": 2.71,
+    "size": 0.8,
+    "tint": 0.32
+   },
+   {
+    "x": -9.03,
+    "z": 3.93,
+    "size": 0.51,
+    "tint": -0.68
+   },
+   {
+    "x": -43.27,
+    "z": -2.96,
+    "size": 0.75,
+    "tint": -0.36
+   },
+   {
+    "x": -7.45,
+    "z": -3.62,
+    "size": 0.58,
+    "tint": -0.94
+   },
+   {
+    "x": -36.8,
+    "z": -2.02,
+    "size": 0.76,
+    "tint": 0.21
+   },
+   {
+    "x": -29.5,
+    "z": -3.87,
+    "size": 0.38,
+    "tint": 0.86
+   },
+   {
+    "x": -7.92,
+    "z": 3.29,
+    "size": 0.62,
+    "tint": -0.11
+   },
+   {
+    "x": -23.72,
+    "z": 3.78,
+    "size": 0.44,
+    "tint": -0.96
+   },
+   {
+    "x": -17.72,
+    "z": -3.14,
+    "size": 0.34,
+    "tint": 0.51
+   },
+   {
+    "x": 28.04,
+    "z": -3.91,
+    "size": 0.58,
+    "tint": -0.01
+   },
+   {
+    "x": 22.59,
+    "z": -3.05,
+    "size": 0.4,
+    "tint": 0.23
+   },
+   {
+    "x": -47.71,
+    "z": 2.08,
+    "size": 0.7,
+    "tint": 0.65
+   },
+   {
+    "x": 27.82,
+    "z": 2.4,
+    "size": 0.46,
+    "tint": 0.08
+   },
+   {
+    "x": -44.4,
+    "z": 3.08,
+    "size": 0.78,
+    "tint": -0.49
+   },
+   {
+    "x": -44.98,
+    "z": 3.8,
+    "size": 0.78,
+    "tint": -0.57
+   },
+   {
+    "x": 46.87,
+    "z": -3.32,
+    "size": 0.44,
+    "tint": 0.57
+   },
+   {
+    "x": 7.15,
+    "z": 4.07,
+    "size": 0.4,
+    "tint": 0.19
+   },
+   {
+    "x": 20.22,
+    "z": 3.7,
+    "size": 0.66,
+    "tint": 0.75
+   },
+   {
+    "x": -25.92,
+    "z": 2.41,
+    "size": 0.71,
+    "tint": 0.1
+   },
+   {
+    "x": -42.12,
+    "z": 1.97,
+    "size": 0.75,
+    "tint": 0.71
+   },
+   {
+    "x": 15.74,
+    "z": -3.25,
+    "size": 0.68,
+    "tint": -0.53
+   },
+   {
+    "x": -31.91,
+    "z": -4,
+    "size": 0.64,
+    "tint": -0.77
+   },
+   {
+    "x": 45.63,
+    "z": -2.95,
+    "size": 0.76,
+    "tint": 0.26
+   },
+   {
+    "x": 11.95,
+    "z": -2.41,
+    "size": 0.65,
+    "tint": -0.92
+   },
+   {
+    "x": -44.71,
+    "z": -3.88,
+    "size": 0.57,
+    "tint": -0.11
+   },
+   {
+    "x": 21.63,
+    "z": -3.83,
+    "size": 0.7,
+    "tint": -0.74
+   },
+   {
+    "x": -25.99,
+    "z": -1.96,
+    "size": 0.62,
+    "tint": -0.92
+   },
+   {
+    "x": 49.07,
+    "z": 2.61,
+    "size": 0.61,
+    "tint": 0.85
+   },
+   {
+    "x": 36.36,
+    "z": 3.73,
+    "size": 0.72,
+    "tint": -0.13
+   },
+   {
+    "x": -13.11,
+    "z": 2.86,
+    "size": 0.36,
+    "tint": 0.42
+   },
+   {
+    "x": 27.4,
+    "z": 2.34,
+    "size": 0.78,
+    "tint": 0.94
+   },
+   {
+    "x": 34.75,
+    "z": -2.76,
+    "size": 0.67,
+    "tint": 0.45
+   },
+   {
+    "x": -23.82,
+    "z": 3.42,
+    "size": 0.46,
+    "tint": -0.11
+   },
+   {
+    "x": -36.59,
+    "z": -3.11,
+    "size": 0.64,
+    "tint": -0.28
+   },
+   {
+    "x": -27.24,
+    "z": -2.72,
+    "size": 0.65,
+    "tint": 0.55
+   },
+   {
+    "x": 48.01,
+    "z": 3.39,
+    "size": 0.31,
+    "tint": 0.39
+   },
+   {
+    "x": 26.49,
+    "z": -3.65,
+    "size": 0.78,
+    "tint": 0.65
+   },
+   {
+    "x": 4.76,
+    "z": 2.87,
+    "size": 0.65,
+    "tint": -0.03
+   },
+   {
+    "x": 14.11,
+    "z": -2.57,
+    "size": 0.37,
+    "tint": 0.92
+   },
+   {
+    "x": -27.7,
+    "z": -2.8,
+    "size": 0.52,
+    "tint": -0.91
+   },
+   {
+    "x": 14.76,
+    "z": 3.05,
+    "size": 0.68,
+    "tint": -0.15
+   },
+   {
+    "x": -14.35,
+    "z": -2.1,
+    "size": 0.34,
+    "tint": 0.32
+   },
+   {
+    "x": 6.65,
+    "z": 3.99,
+    "size": 0.64,
+    "tint": 0.61
+   },
+   {
+    "x": -28.94,
+    "z": -2.13,
+    "size": 0.37,
+    "tint": -0.44
+   },
+   {
+    "x": -44.44,
+    "z": -3.77,
+    "size": 0.53,
+    "tint": 0.91
+   },
+   {
+    "x": -2.56,
+    "z": 3.38,
+    "size": 0.54,
+    "tint": 0.4
+   },
+   {
+    "x": -2.85,
+    "z": -2.56,
+    "size": 0.76,
+    "tint": -0.38
+   },
+   {
+    "x": -16.9,
+    "z": 3.51,
+    "size": 0.39,
+    "tint": -0.29
+   },
+   {
+    "x": 4.96,
+    "z": -3.96,
+    "size": 0.6,
+    "tint": -0.49
+   },
+   {
+    "x": 24.23,
+    "z": -3.74,
+    "size": 0.73,
+    "tint": 0.46
+   },
+   {
+    "x": 33.12,
+    "z": -1.93,
+    "size": 0.4,
+    "tint": 0.77
+   },
+   {
+    "x": -26.09,
+    "z": -4.07,
+    "size": 0.41,
+    "tint": 0.89
+   },
+   {
+    "x": -2.09,
+    "z": 3.84,
+    "size": 0.47,
+    "tint": 0.13
+   },
+   {
+    "x": 10.91,
+    "z": -3.82,
+    "size": 0.5,
+    "tint": 0.27
+   },
+   {
+    "x": -25,
+    "z": 2.89,
+    "size": 0.66,
+    "tint": 0.07
+   },
+   {
+    "x": 0.35,
+    "z": 3.27,
+    "size": 0.54,
+    "tint": 0.36
+   },
+   {
+    "x": -35.13,
+    "z": -2.41,
+    "size": 0.74,
+    "tint": -0.81
+   },
+   {
+    "x": -12.14,
+    "z": -2.06,
+    "size": 0.5,
+    "tint": 0.52
+   },
+   {
+    "x": -21.41,
+    "z": -3.23,
+    "size": 0.33,
+    "tint": 0.87
+   },
+   {
+    "x": -15.41,
+    "z": -2.86,
+    "size": 0.4,
+    "tint": 0.91
+   },
+   {
+    "x": 47.07,
+    "z": -1.93,
+    "size": 0.54,
+    "tint": -0.58
+   },
+   {
+    "x": -15.84,
+    "z": -2.48,
+    "size": 0.35,
+    "tint": 0.13
+   },
+   {
+    "x": -33.83,
+    "z": 3.47,
+    "size": 0.45,
+    "tint": 0.47
+   },
+   {
+    "x": 46.83,
+    "z": 3.78,
+    "size": 0.36,
+    "tint": -0.25
+   },
+   {
+    "x": -27.49,
+    "z": 2.25,
+    "size": 0.58,
+    "tint": 0.25
+   },
+   {
+    "x": -48.69,
+    "z": -3.82,
+    "size": 0.45,
+    "tint": 0.16
+   },
+   {
+    "x": -5.6,
+    "z": 2.89,
+    "size": 0.47,
+    "tint": -0.62
+   },
+   {
+    "x": 5.09,
+    "z": 3.97,
+    "size": 0.47,
+    "tint": 0.91
+   },
+   {
+    "x": -35.51,
+    "z": 3.08,
+    "size": 0.56,
+    "tint": -0.79
+   },
+   {
+    "x": -25.44,
+    "z": 1.94,
+    "size": 0.73,
+    "tint": -0.44
+   },
+   {
+    "x": 35.54,
+    "z": 2.69,
+    "size": 0.59,
+    "tint": 0.29
+   },
+   {
+    "x": 38.52,
+    "z": 2.73,
+    "size": 0.53,
+    "tint": 0.23
+   },
+   {
+    "x": 41.06,
+    "z": 2.17,
+    "size": 0.7,
+    "tint": -0.91
+   },
+   {
+    "x": -0.86,
+    "z": -3.36,
+    "size": 0.66,
+    "tint": -0.56
+   },
+   {
+    "x": -41.07,
+    "z": 2.23,
+    "size": 0.46,
+    "tint": 0.19
+   },
+   {
+    "x": 26.91,
+    "z": -2.12,
+    "size": 0.33,
+    "tint": 0.72
+   },
+   {
+    "x": -40.6,
+    "z": -3.21,
+    "size": 0.77,
+    "tint": -0.61
+   },
+   {
+    "x": 25.82,
+    "z": 2.72,
+    "size": 0.53,
+    "tint": -0.53
+   },
+   {
+    "x": -37.3,
+    "z": 3.53,
+    "size": 0.35,
+    "tint": -0.65
+   },
+   {
+    "x": 1.16,
+    "z": -2.84,
+    "size": 0.54,
+    "tint": 0.49
+   },
+   {
+    "x": 33.54,
+    "z": -3.96,
+    "size": 0.7,
+    "tint": -0.2
+   },
+   {
+    "x": 38.4,
+    "z": 2.73,
+    "size": 0.58,
+    "tint": -0.72
+   },
+   {
+    "x": 47.19,
+    "z": 3.32,
+    "size": 0.37,
+    "tint": -0.31
+   },
+   {
+    "x": 31.76,
+    "z": -3.95,
+    "size": 0.31,
+    "tint": -0.27
+   },
+   {
+    "x": -9.03,
+    "z": -4.07,
+    "size": 0.43,
+    "tint": 0.75
+   },
+   {
+    "x": 26.21,
+    "z": -2.73,
+    "size": 0.79,
+    "tint": -0.73
+   },
+   {
+    "x": 38.61,
+    "z": -3.77,
+    "size": 0.72,
+    "tint": -0.57
+   },
+   {
+    "x": 20.45,
+    "z": 2.59,
+    "size": 0.55,
+    "tint": 0.16
+   },
+   {
+    "x": -40.23,
+    "z": 2.38,
+    "size": 0.49,
+    "tint": -0.32
+   },
+   {
+    "x": -41.4,
+    "z": -2.32,
+    "size": 0.62,
+    "tint": 0.96
+   },
+   {
+    "x": -13.05,
+    "z": -3.65,
+    "size": 0.56,
+    "tint": -0.26
+   },
+   {
+    "x": 44.74,
+    "z": 3.51,
+    "size": 0.68,
+    "tint": -0.31
+   },
+   {
+    "x": 40.15,
+    "z": -1.9,
+    "size": 0.45,
+    "tint": 0.11
+   },
+   {
+    "x": 46.31,
+    "z": 3.5,
+    "size": 0.76,
+    "tint": 0.64
+   },
+   {
+    "x": -2.29,
+    "z": 2.3,
+    "size": 0.61,
+    "tint": 0.52
+   },
+   {
+    "x": 37.51,
+    "z": 2.65,
+    "size": 0.54,
+    "tint": -0.3
+   },
+   {
+    "x": -4.08,
+    "z": -3.92,
+    "size": 0.7,
+    "tint": 0.77
+   },
+   {
+    "x": -20.17,
+    "z": 3.36,
+    "size": 0.69,
+    "tint": 0.48
+   },
+   {
+    "x": 7.2,
+    "z": -3.96,
+    "size": 0.68,
+    "tint": -0.99
+   },
+   {
+    "x": 19.91,
+    "z": 2.32,
+    "size": 0.61,
+    "tint": 0.47
+   },
+   {
+    "x": 4.34,
+    "z": -3.47,
+    "size": 0.4,
+    "tint": 0.82
+   },
+   {
+    "x": -10.57,
+    "z": 2.3,
+    "size": 0.67,
+    "tint": -0.21
+   },
+   {
+    "x": 7.67,
+    "z": 3.34,
+    "size": 0.38,
+    "tint": 0.76
+   },
+   {
+    "x": 23.1,
+    "z": 2.92,
+    "size": 0.47,
+    "tint": -0.55
+   },
+   {
+    "x": 0.53,
+    "z": 2.62,
+    "size": 0.75,
+    "tint": 0.95
+   },
+   {
+    "x": -22.66,
+    "z": -2.44,
+    "size": 0.65,
+    "tint": 0.86
+   },
+   {
+    "x": 32.32,
+    "z": 2.83,
+    "size": 0.3,
+    "tint": -0.74
+   },
+   {
+    "x": -4.19,
+    "z": 3.19,
+    "size": 0.72,
+    "tint": -0.62
+   },
+   {
+    "x": -2.52,
+    "z": -4.03,
+    "size": 0.52,
+    "tint": 0.55
+   },
+   {
+    "x": -33.28,
+    "z": 3.87,
+    "size": 0.39,
+    "tint": 0.08
+   },
+   {
+    "x": -27.52,
+    "z": 2.64,
+    "size": 0.35,
+    "tint": 0.05
+   },
+   {
+    "x": -5.99,
+    "z": -3.95,
+    "size": 0.58,
+    "tint": 0.29
+   },
+   {
+    "x": 24.37,
+    "z": 3.39,
+    "size": 0.44,
+    "tint": -0.32
+   },
+   {
+    "x": 22.58,
+    "z": -2.39,
+    "size": 0.41,
+    "tint": 0.48
+   },
+   {
+    "x": -41.69,
+    "z": 2.64,
+    "size": 0.69,
+    "tint": 0.89
+   },
+   {
+    "x": 6.77,
+    "z": -2.69,
+    "size": 0.47,
+    "tint": 0.39
+   }
+  ]
+ },
+ "grade": {
+  "fade_in_s": [
+   0,
+   0.6
+  ],
+  "fade_out_s": [
+   9.5,
+   10
+  ],
+  "vignette": 0.35,
+  "note": "cinematic warm grade, gentle film grain optional"
+ }
+}
