@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/common", "crates/geodata", "crates/sim", "crates/models"]
+members = ["crates/common", "crates/geodata", "crates/sim", "crates/models", "crates/audio"]
 
 [workspace.dependencies]
 common = { path = "crates/common" }
