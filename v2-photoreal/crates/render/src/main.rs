@@ -25,6 +25,7 @@ struct Args {
     h: u32,
     sub: u32,
     shutter: f64,
+    crf: u32,
     out: String,
 }
 
@@ -39,6 +40,7 @@ fn parse_args() -> Args {
         h: 1080,
         sub: 6,
         shutter: 1.0 / 150.0,
+        crf: 20,
         out: String::new(),
     };
     let v: Vec<String> = std::env::args().skip(1).collect();
@@ -58,6 +60,7 @@ fn parse_args() -> Args {
             }
             "--sub" => a.sub = val.parse().expect("--sub"),
             "--shutter" => a.shutter = val.parse().expect("--shutter"),
+            "--crf" => a.crf = val.parse().expect("--crf"),
             "--out" => a.out = val,
             other => panic!("unknown arg {other}"),
         }
@@ -273,7 +276,7 @@ fn main() {
     let silent = out_dir.join("video_silent.mp4");
     let mut ff = std::process::Command::new("ffmpeg")
         .args(["-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgba", "-s", &format!("{}x{}", args.w, args.h)])
-        .args(["-r", &args.fps.to_string(), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", "17"])
+        .args(["-r", &args.fps.to_string(), "-i", "-", "-c:v", "libx264", "-preset", "slow", "-crf", &args.crf.to_string()])
         .args(["-pix_fmt", "yuv420p", "-movflags", "+faststart"])
         .arg(&silent)
         .stdin(std::process::Stdio::piped())
