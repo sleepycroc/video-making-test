@@ -1,0 +1,16 @@
+[package]
+name = "render"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+common = { workspace = true }
+models = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+wgpu = "31"
+pollster = "1"
+bytemuck = { version = "1", features = ["derive"] }
+glam = { version = "0.30", features = ["bytemuck"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+ab_glyph = "0.2"
