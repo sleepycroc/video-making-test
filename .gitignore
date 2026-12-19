@@ -1,6 +1,5 @@
 # renders and caches
 **/out/
-compare/out/
 videos/
 node_modules/
 .venv/

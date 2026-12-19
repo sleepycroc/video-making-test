@@ -1,7 +1,7 @@
 # blender/ - steam train on a forest path (bpy, path-traced)
 
 Builds the shared scene from `shared/scene.json` + `shared/timeline.json` with Blender 5.3 and renders it.
-Run from the repo root (`/Users/hefxpzwk/sleepycroc/name4`).
+Run from the project root (`steam-train/`).
 
 ## Commands
 
