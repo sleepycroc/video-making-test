@@ -7,7 +7,7 @@ MotoGP 무젤로(Autodromo Internazionale del Mugello) 한 바퀴를 라이더 1
 | 디렉터리 | 내용 | 결과물 |
 |---|---|---|
 | `v1-pseudo3d/` | 외부 크레이트 없는 CPU 의사 3D(스캔라인) 렌더러. 근사 트랙 레이아웃, 속도/린 물리, 콕핏·대시·HUD, 라이벌 3대, 합성 엔진음. | `v1-pseudo3d/output/mugello_onboard_v1.mp4` (1280x720, 30fps, 1:51) |
-| `v2-photoreal/` | 실제 지형·트랙 데이터 기반 GPU(wgpu/Metal) PBR 렌더러, 랩 시뮬레이션, V4 엔진음 합성 [Release v2.0.0 `mugello_onboard_v2.mp4`](https://github.com/sleepycroc/motogp-onboard/releases/tag/v2.0.0) (1920x1080, 60fps, 1:50, 랩 1:46.820, 122 MB라 릴리스 에셋) |
+| `v2-photoreal/` | 실제 지형·트랙 데이터 기반 GPU(wgpu/Metal) PBR 렌더러, 랩 시뮬레이션, V4 엔진음 합성 [Release motogp-onboard-v2.0.0 `mugello_onboard_v2.mp4`](https://github.com/sleepycroc/video-making-test/releases/tag/motogp-onboard-v2.0.0) (1920x1080, 60fps, 1:50, 랩 1:46.820, 122 MB라 릴리스 에셋) |
 
 ## v2 구조
 
