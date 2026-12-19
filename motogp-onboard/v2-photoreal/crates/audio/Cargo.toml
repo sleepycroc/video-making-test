@@ -1,0 +1,11 @@
+[package]
+name = "audio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+common = { workspace = true }
+serde_json = { workspace = true }
+hound = "3.5"
+realfft = "3"
+image = { version = "0.25", default-features = false, features = ["png"] }
